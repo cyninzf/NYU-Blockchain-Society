@@ -100,14 +100,14 @@ export const kpmg: Partner = {
   notice: ["KPMG logo used under license. The KPMG trademarks are the sole property of KPMG International Cooperative."],
 };
 
-/** The Nov 16 photos, public/events/nov16-2026/01.jpg … 12.jpg in posting order (01 is the wide panel shot). */
-const nov16Photos: EventPhoto[] = Array.from({ length: 12 }, (_, i) => {
+/** The Nov 16 photos, public/events/nov16-2026/01.jpg … 13.jpg in posting order (01 is the wide panel shot). */
+const nov16Photos: EventPhoto[] = Array.from({ length: 13 }, (_, i) => {
   const n = String(i + 1).padStart(2, "0");
   return {
     src: `/events/nov16-2026/${n}.jpg`,
     alt: i === 0
       ? "The panel at the November 16, 2026 event at KPMG Two Manhattan West"
-      : `Photo ${i + 1} of 12 from the November 16, 2026 event at KPMG Two Manhattan West`,
+      : `Photo ${i + 1} of 13 from the November 16, 2026 event at KPMG Two Manhattan West`,
   };
 });
 

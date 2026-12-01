@@ -719,7 +719,7 @@ Read-only; on the preview, then production. Check at 390 px and 1440 px, with th
 - [ ] `/events`: the section is headed "Past events" (no "Past evenings" anywhere on the site). The Nov 16 card shows
       "Series with KPMG — Nov 2026", "Where Finance, Digital Assets and AI Meet", the date with "KPMG Two Manhattan West",
       the KPMG tile, the agenda and the same speakers as before; the license line shows once.
-- [ ] Photos: 12 tiles, 01 (the wide panel shot) spanning the first row; 3 columns on desktop, 2 at 390 px; every photo
+- [ ] Photos: 13 tiles, 01 (the wide panel shot) spanning the first row; 3 columns on desktop, 2 at 390 px; every photo
       loads (no broken images); each opens the full photo in a new tab.
 - [ ] "Recap on LinkedIn" and "Photos on LinkedIn" at the end of the card, quiet text links, opening the right posts in a
       new tab; no other external links on the card.
