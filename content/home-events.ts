@@ -139,10 +139,10 @@ export const pastEvents: PastEvent[] = [
     ],
     moderator: { name: "Greg Genega", role: "Senior Advisor, KPMG" },
     photos: nov16Photos,
-    // Set each href to the LinkedIn post's URL; a link with no href isn't shown.
+    // The LinkedIn posts. On future entries, a link whose href is null isn't shown.
     links: [
-      { label: "Recap on LinkedIn", href: null },
-      { label: "Photos on LinkedIn", href: null },
+      { label: "Recap on LinkedIn", href: "https://lnkd.in/p/dmrX3Qd6" },
+      { label: "Photos on LinkedIn", href: "https://lnkd.in/p/d4TWg9ZS" },
     ],
   },
 ];
