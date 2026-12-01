@@ -26,7 +26,7 @@ export default function EventForm({ e, readOnly = false }: { e: EventFormValues;
       {e.id && <input type="hidden" name="id" value={e.id} />}
       <fieldset disabled={readOnly} className={styles.compose} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <label className={styles.field}>Title<input name="title" defaultValue={e.title} required maxLength={140} autoComplete="off" /></label>
-      <label className={styles.field}>Label above the title (optional)<input name="kind" defaultValue={e.kind} maxLength={40} autoComplete="off" placeholder="e.g. Networking evening (shows “Event” if empty)" /></label>
+      <label className={styles.field}>Label above the title (optional)<input name="kind" defaultValue={e.kind} maxLength={40} autoComplete="off" placeholder="e.g. Networking event (shows “Event” if empty)" /></label>
       <div className={styles.row}>
         <label className={styles.field}>Starts (New York time)<input name="startsAt" type="datetime-local" defaultValue={e.startsAt} required /></label>
         <label className={styles.field}>Ends (optional)<input name="endsAt" type="datetime-local" defaultValue={e.endsAt} /></label>

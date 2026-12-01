@@ -1,5 +1,5 @@
 // The proof strip right after the hero (components/story/ProofStrip.tsx): always our most recent
-// event (round 33: the KPMG networking evening, November 16, 2026). Swap this when the next one
+// event (round 33: the KPMG event, November 16, 2026). Swap this when the next one
 // has happened. The 2024 conference keeps its own page (/conference/2024, content/conferences.ts).
 // Speaker firms as text only, never logos.
 
@@ -18,8 +18,8 @@ export type Proof = {
 export const proof: Proof = {
   label: "Series with KPMG — Nov 2026",
   theme: "Where Finance, Digital Assets and AI Meet",
-  copy: "First evening of our series at KPMG Two Manhattan West — with the CEO of OKX US and senior leaders from BlackRock, Sky Foundation and Kraken.",
+  copy: "First event of our series at KPMG Two Manhattan West — with the CEO of OKX US and senior leaders from BlackRock, Sky Foundation and Kraken.",
   link: { label: "See the series", href: "/events" },
-  // The 2024 firms plus the November 2026 evening's (BlackRock and Kraken were already there).
+  // The 2024 firms plus the November 2026 event's (BlackRock and Kraken were already there).
   firms: [...firms2024, "OKX", "KPMG", "Sky Foundation"],
 };

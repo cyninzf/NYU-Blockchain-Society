@@ -69,7 +69,9 @@ export default async function Chain() {
                 {ev.next && (
                   <p className="next">
                     {ev.next.cancelled && <span className="tag mono">Cancelled</span>}
-                    <span>Next: {ev.next.slug ? <Link className="next-go" href={eventPath(ev.next.slug)}>{ev.next.title}</Link> : <b>{ev.next.title}</b>} · {ev.next.when}{ev.next.venue && <> · {ev.next.venue}</>}</span>
+                    {ev.next.featured && !ev.next.when
+                      ? <span>{ev.next.title}</span>
+                      : <span>Next: {ev.next.slug ? <Link className="next-go" href={eventPath(ev.next.slug)}>{ev.next.title}</Link> : <b>{ev.next.title}</b>} · {ev.next.when}{ev.next.venue && <> · {ev.next.venue}</>}</span>}
                     {ev.next.cohost && <span className="cohost">Co-hosted with {ev.next.cohost}</span>}
                     {!ev.next.cancelled && !ev.next.registrationUrl && !ev.next.featured && <span className="cohost">Registration opens soon</span>}
                   </p>

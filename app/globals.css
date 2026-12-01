@@ -277,6 +277,22 @@ body:has(.backdrop){background:transparent; color:var(--ink-fg)}
 .ev-ppl b{font-weight:550}
 .ev-ppl .ev-t{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase}
 .ev-format{margin-top:10px; font-size:16px; max-width:62ch}
+/* Past events (round 35): the theme line, the photo grid (the first, wide photo spans the row) and quiet recap links. */
+.ed-blk p.ev-theme{color:var(--ink-fg); font-size:17px}
+.ev-photos{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.ev-photos li:first-child{grid-column:1 / -1}
+.ev-photos a{position:relative; display:block; aspect-ratio:3 / 2; overflow:hidden; border:1px solid var(--ink-line); background:var(--ink)}
+.ev-photos li:first-child a{aspect-ratio:2 / 1}
+.ev-photos img{object-fit:cover; transition:opacity .2s ease}
+.ev-photos a:hover{border-color:var(--lilac)}
+.ev-photos a:hover img{opacity:.9}
+.ev-photos a:focus-visible{outline:2px solid var(--glow); outline-offset:2px}
+.ed-blk .ev-recap{display:flex; flex-wrap:wrap; gap:0 24px; margin-top:4px}
+.ed-blk .ev-recap .go{margin-top:0; color:var(--ink-muted); font-weight:400}
+.ed-blk:hover .ev-recap .go:not(:hover){text-decoration:none}
+.ed-blk .ev-recap .go:hover{color:var(--ink-fg); text-decoration:underline; text-underline-offset:4px}
+@media (max-width:600px){.ev-photos{grid-template-columns:repeat(2,minmax(0,1fr))} .ev-photos li:first-child a{aspect-ratio:3 / 2}}
+@media (prefers-reduced-motion:reduce){.ev-photos img{transition:none}}
 @media (max-width:480px){.ev-agenda li{grid-template-columns:minmax(0,1fr)}}
 .ev-speakers{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px}
 .ev-speakers li{display:flex; align-items:center; gap:12px; font-size:14px; color:var(--ink-muted)}
