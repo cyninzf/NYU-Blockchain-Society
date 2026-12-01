@@ -142,7 +142,7 @@ export const pastEvents: PastEvent[] = [
     // The LinkedIn posts. On future entries, a link whose href is null isn't shown.
     links: [
       { label: "Recap on LinkedIn", href: "https://lnkd.in/p/dmrX3Qd6" },
-      { label: "Photos on LinkedIn", href: "https://lnkd.in/p/d4TWg9ZS" },
+      { label: "Photos on LinkedIn", href: "https://lnkd.in/p/gZah9hiG" },
     ],
   },
 ];
