@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { comingUp, featuredCta, featuredEvent as ev, spotlightKicker, type Partner, type PastEvening } from "@/content/home-events";
+import { comingUp, featuredCta, featuredEvent as ev, spotlightKicker, type Partner, type PastEvent } from "@/content/home-events";
 import { EVENTS_PATH } from "@/lib/event-fields";
 import Icon from "./Icon";
 
-/** The featured event's button: "Request an invite" (the contact form), or "Register" in a new tab. */
+/** The featured event's button: "Request an invite" (the contact form), "Register" in a new tab, or nothing. */
 export function FeaturedCta({ className = "btn btn-w" }: { className?: string }) {
   const cta = featuredCta();
+  if (!cta) return null;
   return cta.external
     ? <a className={className} href={cta.href} target="_blank" rel="noopener">{cta.label} <Icon name="arrow-up-right" /><span className="sr"> (opens in a new tab)</span></a>
     : <Link className={className} href={cta.href}>{cta.label}</Link>;
@@ -31,10 +32,10 @@ export function FeaturedPartner({ partner }: { partner: Partner | null }) {
 }
 
 /**
- * An evening's agenda and speakers (round 32), on /events only, under "Co-hosted with". Times
+ * A past event's agenda and speakers (round 32), on /events only, under "Co-hosted with". Times
  * and labels muted, content in the foreground, hairlines between rows.
  */
-export function FeaturedProgram({ evening: e }: { evening: PastEvening }) {
+export function FeaturedProgram({ event: e }: { event: PastEvent }) {
   return (
     <>
       {e.agenda.length > 0 && (
@@ -58,6 +59,42 @@ export function FeaturedProgram({ evening: e }: { evening: PastEvening }) {
             {e.moderator && <li><span className="ev-t mono">Moderated by</span><b>{e.moderator.name}</b><span>{e.moderator.role}</span></li>}
           </ul>
         </section>
+      )}
+    </>
+  );
+}
+
+/**
+ * A past event's photos (round 35): a grid of tiles cropped to one ratio, the first spanning the
+ * full width; each opens the full photo. Then the recap links (set ones only), as quiet text links.
+ */
+export function PastEventRecap({ event: e }: { event: PastEvent }) {
+  const links = e.links.filter((l): l is { label: string; href: string } => Boolean(l.href));
+  return (
+    <>
+      {e.photos.length > 0 && (
+        <section className="ev-prog" aria-labelledby={`${e.id}-photos-h`}>
+          <h4 id={`${e.id}-photos-h`} className="ev-k mono">Photos</h4>
+          <ul className="ev-photos">
+            {e.photos.map((p, i) => (
+              <li key={p.src}>
+                <a href={p.src} target="_blank" rel="noopener">
+                  <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 860px) 100vw, 1120px" : "(max-width: 600px) 50vw, 360px"} />
+                  <span className="sr"> (opens the full photo in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {links.length > 0 && (
+        <p className="ev-recap">
+          {links.map((l) => (
+            <a key={l.label} className="go" href={l.href} target="_blank" rel="noopener">
+              {l.label} <Icon name="arrow-up-right" /><span className="sr"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </p>
       )}
     </>
   );
@@ -98,8 +135,8 @@ export default function HomeEvents({ over }: { over: boolean }) {
               <span className={over ? "st" : "st pend"}><i></i>{over ? "Past event" : "Upcoming"}</span>
             </div>
             <h3 id="ev-feat-h">{ev.title}</h3>
-            <p className="ev-when">{[ev.when, ev.place].filter(Boolean).join(" · ")}</p>
-            <p>{ev.description}</p>
+            {(ev.when || ev.place) && <p className="ev-when">{[ev.when, ev.place].filter(Boolean).join(" · ")}</p>}
+            {ev.description && <p>{ev.description}</p>}
             <FeaturedPartner partner={featuredPartner()} />
             {speakers.length > 0 && (
               <ul className="ev-speakers" aria-label="Speakers">

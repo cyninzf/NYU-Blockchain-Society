@@ -12,7 +12,7 @@ async function loadMark() {
 
 /**
  * The site's share image: brand mark, a large title and a muted line. Events add a small
- * `kicker` above the title (e.g. "Networking evening") and a `footnote` (the co-host, as text).
+ * `kicker` above the title (e.g. "Networking event") and a `footnote` (the co-host, as text).
  */
 export async function ogImage({ title, subtitle, kicker, footnote }: { title: string; subtitle: string; kicker?: string; footnote?: string }) {
   const mark = await loadMark();

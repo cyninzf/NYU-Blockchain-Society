@@ -59,12 +59,12 @@ is by email link only (basic auth was removed in round 10).
 Use an obviously fake test event (e.g. "Test event", venue "Example Venue") dated a few days
 ahead, and delete it at the end.
 
-- [ ] `/admin/events` → "New event": title, label "Networking evening", start and end time, venue,
+- [ ] `/admin/events` → "New event": title, label "Networking event", start and end time, venue,
       no registration link → "Create draft". The edit page says "Draft".
 - [ ] While it's a draft: `/networking` doesn't list it, `/networking/<link name>` is a 404, and the home
       page's Block 01 doesn't show it. "Preview as it will appear" shows it with the preview banner;
       signed out, the preview URL is a 404.
-- [ ] "Publish". `/networking/<link name>` shows "Networking evening" above the title, the date and time
+- [ ] "Publish". `/networking/<link name>` shows "Networking event" above the title, the date and time
       in ET, the venue, "Registration opens soon" and "Join the society to get the invite"; no
       background lines or blocks run behind the text (check at 390 px and on a laptop).
 - [ ] Home page, The chain: Block 01 shows the event with "Registration opens soon" and "Join the
@@ -714,3 +714,17 @@ Read-only; on the preview, then production. Check at 390 px and 1440 px, with th
       "Events" is underlined as current on /events and /events/<slug>; nothing wraps or overlaps.
 - [ ] Phone menu (390 px): the same four links in that order; Join stays in the header.
 - [ ] Footer unchanged: The chain, Conference, Events, Accelerator, …. Light and dark look the same.
+
+## 30. Past-events recap, January card and "Past events" (round 35, read-only, preview then production)
+- [ ] `/events`: the section is headed "Past events" (no "Past evenings" anywhere on the site). The Nov 16 card shows
+      "Series with KPMG — Nov 2026", "Where Finance, Digital Assets and AI Meet", the date with "KPMG Two Manhattan West",
+      the KPMG tile, the agenda and the same speakers as before; the license line shows once.
+- [ ] Photos: 13 tiles, 01 (the wide panel shot) spanning the first row; 3 columns on desktop, 2 at 390 px; every photo
+      loads (no broken images); each opens the full photo in a new tab.
+- [ ] "Recap on LinkedIn" and "Photos on LinkedIn" at the end of the card, quiet text links, opening the right posts in a
+      new tab; no other external links on the card.
+- [ ] January: the home spotlight, Block 01 and `/events` read "The series continues in the new year — next session to be
+      announced." with no date or month and no button (no "Request an invite"); "See the series" → `/events` stays.
+- [ ] The standing line on `/events` reads "Each event: …"; the proof strip reads "First event of our series…".
+- [ ] Block 00 and "Coming up" still say "Spring 2027".
+- [ ] 390 and 1440 px, light and dark system settings: no horizontal overflow, no page errors. No new Sentry issues.
