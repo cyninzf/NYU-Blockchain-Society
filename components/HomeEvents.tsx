@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { comingUp, featuredCta, featuredEvent as ev, spotlightKicker, type Partner, type PastEvent } from "@/content/home-events";
 import { EVENTS_PATH } from "@/lib/event-fields";
+import PhotoGallery from "./events/PhotoGallery";
 import Icon from "./Icon";
 
 /** The featured event's button: "Request an invite" (the contact form), "Register" in a new tab, or nothing. */
@@ -66,7 +67,8 @@ export function FeaturedProgram({ event: e }: { event: PastEvent }) {
 
 /**
  * A past event's photos (round 35): a grid of tiles cropped to one ratio, the first spanning the
- * full width; each opens the full photo. Then the recap links (set ones only), as quiet text links.
+ * full width; each opens in the in-page lightbox (round 36, components/events/PhotoGallery.tsx;
+ * the full photo without JavaScript). Then the recap links (set ones only), as quiet text links.
  */
 export function PastEventRecap({ event: e }: { event: PastEvent }) {
   const links = e.links.filter((l): l is { label: string; href: string } => Boolean(l.href));
@@ -75,16 +77,7 @@ export function PastEventRecap({ event: e }: { event: PastEvent }) {
       {e.photos.length > 0 && (
         <section className="ev-prog" aria-labelledby={`${e.id}-photos-h`}>
           <h4 id={`${e.id}-photos-h`} className="ev-k mono">Photos</h4>
-          <ul className="ev-photos">
-            {e.photos.map((p, i) => (
-              <li key={p.src}>
-                <a href={p.src} target="_blank" rel="noopener">
-                  <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 860px) 100vw, 1120px" : "(max-width: 600px) 50vw, 360px"} />
-                  <span className="sr"> (opens the full photo in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <PhotoGallery photos={e.photos} labelId={`${e.id}-photos-h`} />
         </section>
       )}
       {links.length > 0 && (
