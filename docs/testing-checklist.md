@@ -728,3 +728,10 @@ Read-only; on the preview, then production. Check at 390 px and 1440 px, with th
 - [ ] The standing line on `/events` reads "Each event: …"; the proof strip reads "First event of our series…".
 - [ ] Block 00 and "Coming up" still say "Spring 2027".
 - [ ] 390 and 1440 px, light and dark system settings: no horizontal overflow, no page errors. No new Sentry issues.
+
+## 31. Photo lightbox (round 36)
+- [ ] On /events, click a Nov 16 photo: it opens in an overlay on the same page (no new tab), sized to the viewport.
+- [ ] Previous/next arrows wrap past the ends; left/right arrow keys navigate; on a phone, swiping left/right navigates.
+- [ ] The counter reads "n / 13" and updates; Esc, the close button and a backdrop click each close it, and focus returns to the tile that opened it.
+- [ ] While open, the page behind doesn't scroll; with reduced motion, no fade.
+- [ ] With JavaScript off, clicking a tile still opens the full photo.
